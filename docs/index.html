@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Overview · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Overview</h1>
+    <p class="lead">Blobcraft embeds Discord's Social SDK in Minecraft so players can chat, call, share presence, and invite nearby players without leaving the game.</p>
+  </header>
+<section>
+  <h2>What Blobcraft is</h2>
+  <p>A <strong>client-side</strong> Fabric mod for Minecraft 26.2. It loads Discord's C Social SDK into the same JVM as the game (via JNA), authenticates with Public Client / PKCE (or a guest provisional account), and renders Discord features with Minecraft screens and HUD overlays.</p>
+  <p>It does <strong>not</strong> add blocks, items, entities, worldgen, or dedicated-server plugins. The common entrypoint is effectively a stub; real behavior lives in the client source set.</p>
+</section>
+<section>
+  <h2>Feature map</h2>
+  <div class="grid-cards">
+    <a href="discord-sdk.html"><strong>Discord Social SDK</strong><span>JNA bridge, natives, lifecycle</span></a>
+    <a href="auth.html"><strong>Authentication</strong><span>Linked OAuth vs guest accounts</span></a>
+    <a href="messaging.html"><strong>Messaging &amp; UI</strong><span>DMs, popups, chat hub, pop-outs</span></a>
+    <a href="voice.html"><strong>Voice</strong><span>Lobby calls, mute/deafen, overlay</span></a>
+    <a href="rich-presence.html"><strong>Rich presence</strong><span>Activity details &amp; join secrets</span></a>
+    <a href="lobbies.html"><strong>Lobbies &amp; channels</strong><span>Linked guild channels, ephemeral lobbies</span></a>
+    <a href="presence.html"><strong>Presence Worker</strong><span>Same-server discovery &amp; invites</span></a>
+    <a href="config.html"><strong>Config &amp; keybinds</strong><span>blobcraft.json and controls</span></a>
+    <a href="builds.html"><strong>Public vs Dev</strong><span>What ships to players</span></a>
+    <a href="security.html"><strong>Security</strong><span>What must never be public</span></a>
+  </div>
+</section>
+<section>
+  <h2>Quick facts</h2>
+  <table>
+    <tr><th>Loader</th><td>Fabric (split client/common source sets)</td></tr>
+    <tr><th>Minecraft</th><td>26.2</td></tr>
+    <tr><th>Java</th><td>25</td></tr>
+    <tr><th>Native bridge</th><td>JNA → Discord Social SDK (<code>cdiscord.h</code>)</td></tr>
+    <tr><th>Optional backend</th><td>Cloudflare Worker + Durable Objects (presence / provisional tokens)</td></tr>
+  </table>
+</section>
+<section>
+  <h2>GitHub Pages</h2>
+  <p>This <code>docs/</code> folder is the site root. In the repository settings, enable Pages from the <code>main</code>/<code>master</code> branch with the <strong>/docs</strong> folder. Nothing has been pushed yet until you say so.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

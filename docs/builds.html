@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Public vs Dev builds · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Public vs Dev builds</h1>
+    <p class="lead">Two Gradle variants so bot/unlock code is physically absent from the player JAR.</p>
+  </header>
+<section>
+  <h2>Modules</h2>
+  <p><code>settings.gradle</code> includes <code>blobcraft-public</code> and <code>blobcraft-dev</code>. Both share root sources; the public variant excludes:</p>
+  <ul>
+    <li><code>com/blob/blobcraft/client/discord/bot/**</code></li>
+    <li><code>UnlockChannelsScreen.java</code></li>
+  </ul>
+  <p>Dev sources under <code>src/clientDev/java</code> supply <code>DiscordDevFeatureProvider</code> so unlock/send tooling only appears when that classpath is present.</p>
+</section>
+<section>
+  <h2>Commands</h2>
+  <pre><code>./gradlew buildPublic
+./gradlew buildDev
+./gradlew buildBoth</code></pre>
+  <p>Outputs land in <code>build/libs/</code> with classifiers <code>public</code> and <code>dev</code>.</p>
+</section>
+<section>
+  <h2>CI</h2>
+  <p><code>.github/workflows/build.yml</code> builds on Ubuntu with Java 25 and uploads jars. Ensure Discord natives are available in CI if you expect a fully packaged client JAR from Actions (today natives are local-only / gitignored).</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

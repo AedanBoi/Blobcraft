@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developing · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Developing</h1>
+    <p class="lead">Local setup notes for contributors and reviewers.</p>
+  </header>
+<section>
+  <h2>Prerequisites</h2>
+  <ul>
+    <li>JDK 25</li>
+    <li>Discord Social SDK natives placed per <code>src/client/resources/discordSDK/README.md</code></li>
+    <li>Discord application with Social SDK + Public Client</li>
+    <li>Optional: Cloudflare account to deploy <code>cloudflare-example/</code></li>
+  </ul>
+</section>
+<section>
+  <h2>Run client</h2>
+  <pre><code>./gradlew :blobcraft-public:runClient
+# or
+./gradlew :blobcraft-dev:runClient</code></pre>
+  <p>DevAuth is wired as <code>localRuntime</code> only (not shipped) so IDE runs can log into a Microsoft account for online servers.</p>
+</section>
+<section>
+  <h2>Presence locally</h2>
+  <ol>
+    <li>Deploy or <code>wrangler dev</code> the example Worker</li>
+    <li><code>wrangler secret put DISCORD_BOT_TOKEN</code> if testing guest auth</li>
+    <li>Set <code>presenceWsUrl</code> in the run directory's <code>config/blobcraft.json</code></li>
+  </ol>
+</section>
+<section>
+  <h2>Docs site</h2>
+  <p>Open <code>docs/index.html</code> in a browser, or enable GitHub Pages from the <code>/docs</code> folder after the repository is published.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

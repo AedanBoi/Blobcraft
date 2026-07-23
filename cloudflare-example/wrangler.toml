@@ -1,0 +1,15 @@
+﻿name = "blobcraft-presence"
+main = "src/index.js"
+compatibility_date = "2026-07-19"
+
+# Bind one Durable Object instance per Minecraft server/sub-instance room key.
+[[durable_objects.bindings]]
+name = "PRESENCE_ROOM"
+class_name = "PresenceRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PresenceRoom"]
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   DISCORD_BOT_TOKEN  — Discord bot token for POST /provisional-token (guest auth)

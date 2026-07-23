@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discord Social SDK · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Discord Social SDK</h1>
+    <p class="lead">JNA bindings to Discord's C Social SDK — no JNI, no external Discord process.</p>
+  </header>
+<section>
+  <h2>Why JNA</h2>
+  <p>The Social SDK ships a plain C ABI (<code>cdiscord.h</code>). Blobcraft maps that ABI with JNA and loads the shared library inside the Minecraft client process. When Minecraft exits, the library goes with it — no orphaned helper processes or local IPC ports.</p>
+</section>
+<section>
+  <h2>Key classes</h2>
+  <table>
+    <tr><th>Class</th><th>Role</th></tr>
+    <tr><td><code>DiscordBootstrap</code></td><td>Install natives, construct session</td></tr>
+    <tr><td><code>DiscordNativeInstaller</code> / <code>Loader</code></td><td>Extract + load shared library under game dir</td></tr>
+    <tr><td><code>CDiscord</code></td><td>JNA interface to <code>cdiscord.h</code> symbols</td></tr>
+    <tr><td><code>DiscordSession</code></td><td>Auth, messaging, lobbies, callbacks pump</td></tr>
+    <tr><td><code>DiscordAccessCache</code></td><td>Periodic friends / guilds / linked-channel snapshot</td></tr>
+    <tr><td><code>DiscordClientId</code></td><td>Public Application ID only</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Handle discipline</h2>
+  <p>SDK handles are manually refcounted (<code>_Drop</code> / <code>_Clone</code>). Callbacks keep Java callback objects pinned while the native side may invoke them. Known leak cleanups (lobby/activity drops, pin maps) are tracked for a later pass — see maintainer notes in the architecture brief history.</p>
+</section>
+<section>
+  <h2>What the SDK does not provide</h2>
+  <ul>
+    <li>Guild icons (guild minimal = id + name)</li>
+    <li>File/image attachments on send (text / links only)</li>
+    <li>Discord notification preference sync for arbitrary channels</li>
+    <li>Activity widgets / accessories (out of scope)</li>
+  </ul>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

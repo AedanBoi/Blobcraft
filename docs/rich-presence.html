@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rich presence · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Rich presence</h1>
+    <p class="lead">Discord activity lines for singleplayer and multiplayer, plus join-secret plumbing for activity invites.</p>
+  </header>
+<section>
+  <h2>What is shown</h2>
+  <ul>
+    <li>Always-on rich presence base activity</li>
+    <li>Optional game-mode detail in singleplayer (<code>presenceShowGameMode</code>)</li>
+    <li>Optional multiplayer address as <strong>typed by the player</strong> — never the resolved IP (<code>presenceShowServerAddress</code>)</li>
+  </ul>
+</section>
+<section>
+  <h2>Join secrets &amp; friend invites</h2>
+  <p><code>RichPresenceManager</code> publishes party + join secret state required by Discord before activity invites work. <code>FriendActivityInvites</code> creates/joins a provisional lobby, waits until the secret is published on presence, then sends <code>SendActivityInvite</code>. Accepting yields a join secret and joins the lobby.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

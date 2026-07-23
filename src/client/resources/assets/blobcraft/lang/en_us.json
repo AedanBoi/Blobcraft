@@ -1,0 +1,13 @@
+{
+  "key.category.blobcraft.blobcraft": "BlobCraft",
+  "key.blobcraft.reply_single": "Reply to Message (One Reply)",
+  "key.blobcraft.reply_conversation": "Open Conversation",
+  "key.blobcraft.close_popup": "Close Message Popup",
+  "key.blobcraft.open_chat_hub": "Open Discord Chat",
+  "key.blobcraft.unlock_mouse": "Unlock Mouse (Interact with Overlays)",
+  "key.blobcraft.open_lobby_list": "Open Nearby / Lobby List",
+  "key.blobcraft.open_lobby_chat": "Open Lobby Chat",
+  "key.blobcraft.hide_lobby_chat": "Hide / Show Lobby Chat",
+  "key.blobcraft.toggle_mute": "Toggle Mute (Voice)",
+  "key.blobcraft.toggle_deafen": "Toggle Deafen (Voice)"
+}

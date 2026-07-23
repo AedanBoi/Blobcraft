@@ -1,0 +1,55 @@
+# gradle
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+*.launch
+
+# idea
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+*.DS_Store
+
+# fabric run dirs (contain OAuth tokens, bot credentials, local config)
+run/
+blobcraft-public/run/
+blobcraft-dev/run/
+
+# Private local Worker deploy tree (secrets via Wrangler; use cloudflare-example/ for public source)
+cloudflare/
+
+# Discord Social SDK natives (~1GB+) — obtain separately; see src/client/resources/discordSDK/README.md
+src/client/resources/discordSDK/discord_social_sdk/
+
+# Local AI / scratch notes and session dumps (may contain personal paths / IDs)
+AI Stuff/
+
+# Logs and Worker tail dumps (tokens, Discord IDs, account metadata)
+*.log
+ws-tail*
+ws-*.txt
+java-hold*
+**/bot-credentials.json
+**/auth.properties
+**/.dev.vars
+**/.wrangler/
+**/node_modules/
+
+# java
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

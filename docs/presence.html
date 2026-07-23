@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presence Worker · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Presence Worker</h1>
+    <p class="lead">Optional Cloudflare service for same-server discovery and targeted lobby-invite relay.</p>
+  </header>
+<section>
+  <h2>Why it exists</h2>
+  <p>Minecraft alone does not tell one Blobcraft client which other Discord users are on the same multiplayer instance. The Worker hosts per-room WebSockets. Clients authenticate with a Discord OAuth (or provisional) access token; the Worker verifies identity against Discord's API before joining a room.</p>
+</section>
+<section>
+  <h2>Room keys</h2>
+  <p><code>ServerInstanceDetector</code> builds a room key from the server address plus, when detectable, Hypixel-style sub-instance labels from sidebar / tab text. <code>RoomKeyDebouncer</code> avoids flapping during scoreboard load. Presence is multiplayer-only (skipped for integrated singleplayer).</p>
+</section>
+<section>
+  <h2>Connect URL</h2>
+  <pre><code>wss://&lt;your-worker&gt;/ws
+  ?room=&lt;roomKey&gt;
+  &amp;userId=&lt;discordUserId&gt;
+  &amp;displayName=&lt;name&gt;
+  &amp;minecraftUsername=&lt;mc&gt;
+  &amp;token=&lt;oauthAccessToken&gt;</code></pre>
+  <p>Token may also be sent as <code>Authorization: Bearer …</code>. Configure <code>presenceWsUrl</code> in <code>blobcraft.json</code>; empty disables presence.</p>
+</section>
+<section>
+  <h2>Message types</h2>
+  <table>
+    <tr><th>Type</th><th>Direction</th><th>Purpose</th></tr>
+    <tr><td><code>members</code> / <code>member_joined</code> / <code>member_left</code></td><td>Server → client</td><td>Roster updates</td></tr>
+    <tr><td><code>lobby_invite</code></td><td>Client → server → target</td><td>Relay join secret to one user</td></tr>
+    <tr><td><code>lobby_invite_declined</code></td><td>Client → server → origin</td><td>Decline notice</td></tr>
+    <tr><td><code>lobby_invite_sent</code></td><td>Server → sender</td><td>Ack</td></tr>
+    <tr><td><code>ping</code> / <code>pong</code></td><td>Both</td><td>Keepalive (client also uses WebSocket protocol pings)</td></tr>
+    <tr><td><code>error</code></td><td>Server → client</td><td>Invalid invite, target missing, etc.</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Other endpoints</h2>
+  <ul>
+    <li><code>GET /health</code> — liveness</li>
+    <li><code>POST /provisional-token</code> — guest auth (requires <code>DISCORD_BOT_TOKEN</code> secret)</li>
+  </ul>
+  <p>Reference implementation: <a href="https://github.com/AedanBoi/Blobcraft/tree/master/cloudflare-example"><code>cloudflare-example/</code></a> (after push). Local private deploy tree stays gitignored as <code>cloudflare/</code>.</p>
+</section>
+<section>
+  <h2>Version gate</h2>
+  <p><code>PresenceVersionGate</code> optionally fetches <code>presenceManifestUrl</code> JSON (<code>presence-manifest.json</code> in repo). Can disable presence for outdated clients; fetch failures fail-open.</p>
+</section>
+<section>
+  <h2>Tab list</h2>
+  <p>When connected, presence members can be surfaced through the player tab overlay mixin so you can see which tab-list players are Blobcraft-online in the same room.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

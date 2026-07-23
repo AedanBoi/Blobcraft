@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Architecture</h1>
+    <p class="lead">How the client, Discord SDK, and optional Cloudflare Worker fit together.</p>
+  </header>
+<section>
+  <h2>High-level flow</h2>
+  <pre><code>Minecraft Client (Fabric)
+  ├─ BlobcraftClient
+  │    ├─ DiscordBootstrap / DiscordSession (JNA → Social SDK)
+  │    ├─ UI overlays &amp; screens
+  │    └─ PresenceBootstrap → PresenceWebSocketClient
+  └─ (optional) Cloudflare Worker
+       ├─ /ws → PresenceRoom Durable Object
+       └─ /provisional-token → Discord partner-sdk bot token exchange</code></pre>
+</section>
+<section>
+  <h2>Source layout</h2>
+  <table>
+    <tr><th>Path</th><th>Role</th></tr>
+    <tr><td><code>src/main/java</code></td><td>Common stub + example mixin</td></tr>
+    <tr><td><code>src/client/java</code></td><td>All Discord, presence, UI, mixins, config</td></tr>
+    <tr><td><code>src/clientDev/java</code></td><td>Dev-only feature provider (unlock / bot repair)</td></tr>
+    <tr><td><code>src/client/resources/discordSDK</code></td><td>Bundled natives (not in Git; see README there)</td></tr>
+    <tr><td><code>cloudflare-example/</code></td><td>Public Worker reference (no secrets)</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Client bootstrap</h2>
+  <p><code>BlobcraftClient.onInitializeClient()</code> loads config and caches, starts Discord + presence version gate + presence bootstrap, optionally registers the dev <code>/send</code> command, then registers overlays and keybinds.</p>
+  <p>Every frame/tick path that uses the Social SDK must keep calling <code>Discord_RunCallbacks()</code> so async results and events are delivered.</p>
+</section>
+<section>
+  <h2>Mixins</h2>
+  <ul>
+    <li><code>PauseScreenMixin</code> — Discord buttons / overlay hooks on pause</li>
+    <li><code>GuiScreenHoverMixin</code> — mouse hover for overlays</li>
+    <li><code>PlayerTabOverlayPresenceMixin</code> (+ accessor) — tab list / header-footer signals for room detection</li>
+  </ul>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

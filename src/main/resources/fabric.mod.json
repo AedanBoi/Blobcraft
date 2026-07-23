@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "blobcraft",
+	"version": "${version}",
+	"name": "Blobcraft",
+	"description": "In-game Discord via the Social SDK: DMs, friends, rich presence, voice, linked channels, and nearby lobby invites — all in Minecraft's UI.",
+	"authors": [
+		"AedanBoi"
+	],
+	"contact": {
+		"homepage": "https://github.com/AedanBoi/Blobcraft",
+		"sources": "https://github.com/AedanBoi/Blobcraft"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/blobcraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.blob.blobcraft.Blobcraft"
+		],
+		"client": [
+			"com.blob.blobcraft.client.BlobcraftClient"
+		]
+	},
+	"mixins": [
+		"blobcraft.mixins.json",
+		{
+			"config": "blobcraft.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Config &amp; keybinds · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Config &amp; keybinds</h1>
+    <p class="lead">Persisted settings in config/blobcraft.json and the BlobCraft keybind category.</p>
+  </header>
+<section>
+  <h2>Config file</h2>
+  <p>Path: <code>&lt;gameDir&gt;/config/blobcraft.json</code> — loaded/saved by <code>BlobcraftConfig</code>.</p>
+  <table>
+    <tr><th>Area</th><th>Examples</th></tr>
+    <tr><td>Rich presence detail</td><td><code>presenceShowGameMode</code>, <code>presenceShowServerAddress</code></td></tr>
+    <tr><td>Message popups</td><td>size, scale, position, color, animation, dismissal</td></tr>
+    <tr><td>Voice overlay</td><td>position, scale, max height, pause editing</td></tr>
+    <tr><td>Lobby chat</td><td>position, size, opacities</td></tr>
+    <tr><td>Presence</td><td><code>presenceEnabled</code>, <code>presenceWsUrl</code>, <code>presenceManifestUrl</code></td></tr>
+    <tr><td>Account</td><td><code>discordAccountMode</code>, <code>preferredInputDeviceId</code></td></tr>
+    <tr><td>UX</td><td><code>chatHubPauseGame</code>, <code>popOutDirectMouseInteraction</code>, refresh indicator</td></tr>
+  </table>
+  <p>In-game editors: Discord settings, UI config, rich presence config, message popup position, etc.</p>
+</section>
+<section>
+  <h2>Keybinds</h2>
+  <p>Category <strong>BlobCraft</strong> — all default unbound:</p>
+  <ul>
+    <li>Reply to Message (One Reply)</li>
+    <li>Open Conversation</li>
+    <li>Close Message Popup</li>
+    <li>Open Discord Chat</li>
+    <li>Unlock Mouse (Interact with Overlays)</li>
+    <li>Open Nearby / Lobby List</li>
+    <li>Open Lobby Chat</li>
+    <li>Hide / Show Lobby Chat</li>
+    <li>Toggle Mute / Toggle Deafen</li>
+  </ul>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

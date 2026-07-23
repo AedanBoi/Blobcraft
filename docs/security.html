@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; secrets · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Security &amp; secrets</h1>
+    <p class="lead">What is safe to publish, what stays on your machine, and how the public JAR is gated.</p>
+  </header>
+<section>
+  <h2>Public by design</h2>
+  <ul>
+    <li>Discord <strong>Application (Client) ID</strong> in <code>DiscordClientId.java</code> — required for Public Client / PKCE.</li>
+    <li>Mod source, UI, JNA bindings, and the <code>cloudflare-example/</code> Worker source (secrets injected at deploy time).</li>
+    <li><code>presence-manifest.json</code> compatibility gate (no secrets).</li>
+  </ul>
+</section>
+<section>
+  <h2>Never commit / never ship in the public JAR</h2>
+  <table>
+    <tr><th>Item</th><th>Where it lives</th></tr>
+    <tr><td>Discord Client Secret</td><td>Must not exist for this app — Public Client only</td></tr>
+    <tr><td>Discord bot token</td><td>Wrangler secret / local <code>bot-credentials.json</code> under game dir (gitignored)</td></tr>
+    <tr><td>OAuth access + refresh tokens</td><td><code>&lt;gameDir&gt;/blobcraft/discord/auth.properties</code></td></tr>
+    <tr><td>Cloudflare API tokens / account dumps</td><td>Wrangler login locally; never in repo</td></tr>
+    <tr><td>Worker tail / session logs</td><td>Root <code>*.log</code>, <code>ws-tail*</code> — gitignored</td></tr>
+    <tr><td>Private <code>cloudflare/</code> deploy tree</td><td>Gitignored; publish from <code>cloudflare-example/</code></td></tr>
+    <tr><td>AI scratch / personal logs</td><td><code>AI Stuff/</code> — gitignored</td></tr>
+    <tr><td>Discord SDK binary tree</td><td>Too large + Redistribution via Discord download; gitignored under <code>discord_social_sdk/</code></td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>Bot token model:</strong> there is one shared Discord application/bot for the whole mod. The token must never be typed into a player-facing UI and is compile-excluded from the public JAR (<code>discord/bot/**</code>, <code>UnlockChannelsScreen</code>).
+  </div>
+</section>
+<section>
+  <h2>Linked-channel access control</h2>
+  <p>After a channel is linked to a Social SDK lobby, <strong>lobby membership</strong> is the access control — Discord channel roles are not re-checked by the SDK for lobby members. Private channels must use named-member adds only; never publish those lobby secrets in a public manifest.</p>
+</section>
+<section>
+  <h2>Before you authorize a push</h2>
+  <ol>
+    <li>Confirm <code>git status</code> shows no <code>*.log</code>, <code>ws-tail*</code>, <code>AI Stuff/</code>, <code>run/</code>, or <code>cloudflare/</code>.</li>
+    <li>Confirm no <code>auth.properties</code> / <code>bot-credentials.json</code> / <code>.dev.vars</code>.</li>
+    <li>Confirm production Worker hostname is not hardcoded (client uses empty <code>presenceWsUrl</code> by default).</li>
+    <li>Enable GitHub Pages from <code>/docs</code> after the first push when you are ready.</li>
+  </ol>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

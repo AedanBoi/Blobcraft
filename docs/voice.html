@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Voice</h1>
+    <p class="lead">Lobby voice calls with participant overlay, speaking indicators, and mute/deafen controls.</p>
+  </header>
+<section>
+  <h2>How voice attaches</h2>
+  <p>Voice rides the same Discord lobby used for text. Starting a call uses Social SDK call APIs on that <code>lobbyId</code> (not a separate Minecraft voice protocol). Nearby invites can request voice as part of the provisional lobby handshake.</p>
+</section>
+<section>
+  <h2>Components</h2>
+  <table>
+    <tr><th>Class</th><th>Role</th></tr>
+    <tr><td><code>VoiceCallManager</code></td><td>Start/end call, mute/deaf, participant snapshot</td></tr>
+    <tr><td><code>VoiceOverlayRenderer</code></td><td>HUD list with speaking highlight</td></tr>
+    <tr><td><code>VoiceCallActions</code></td><td>UI actions from overlays / pause</td></tr>
+    <tr><td>Keybinds</td><td>Toggle mute / toggle deafen</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Audio devices</h2>
+  <p>Input devices are enumerated through the SDK; the preferred device id is stored in <code>preferredInputDeviceId</code> in config.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

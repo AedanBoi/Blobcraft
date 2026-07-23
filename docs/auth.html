@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Authentication · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Authentication</h1>
+    <p class="lead">Linked Discord accounts (OAuth2 PKCE) and provisional guest accounts keyed to the Minecraft UUID.</p>
+  </header>
+<section>
+  <h2>Modes</h2>
+  <p>Stored in <code>config/blobcraft.json</code> as <code>discordAccountMode</code>:</p>
+  <table>
+    <tr><th>Value</th><th>Behavior</th></tr>
+    <tr><td><code>unset</code></td><td>First-launch choice UI</td></tr>
+    <tr><td><code>linked</code></td><td>Full Discord account via Public Client OAuth2 + PKCE; refresh token saved locally</td></tr>
+    <tr><td><code>provisional</code></td><td>Guest Social SDK account; short-lived token from Worker <code>POST /provisional-token</code>; not written to disk</td></tr>
+  </table>
+</section>
+<section>
+  <h2>Linked flow</h2>
+  <ol>
+    <li>Create authorization code verifier + challenge</li>
+    <li>Authorize with Public Client scopes</li>
+    <li>Exchange code for access + refresh tokens</li>
+    <li>Persist tokens via <code>DiscordTokenStore</code> under <code>&lt;gameDir&gt;/blobcraft/discord/</code></li>
+    <li>Connect Social SDK client; silent refresh on later launches</li>
+  </ol>
+  <div class="callout">No Client Secret is embedded. Public Client mode is mandatory.</div>
+</section>
+<section>
+  <h2>Guest / provisional flow</h2>
+  <p>The client asks the presence Worker for a provisional token, sending the Minecraft UUID as <code>externalUserId</code>. The Worker calls Discord's partner-sdk bot endpoint using the <strong>Wrangler secret</strong> <code>DISCORD_BOT_TOKEN</code>. Players never see that token.</p>
+  <p>Guest tokens are refreshed before expiry. Linking later can merge provisional identity into a full Discord account when the player chooses to link.</p>
+</section>
+<section>
+  <h2>Unlink / reset</h2>
+  <p><code>BlobcraftReset</code> and settings UI can disconnect the SDK client and clear stored tokens so the player can re-auth cleanly.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

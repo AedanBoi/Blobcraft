@@ -1,0 +1,6 @@
+{
+  "minVersion": "1.0.0",
+  "disabledVersions": [],
+  "presenceEnabled": true,
+  "notes": "Host this file via GitHub raw URL and set presenceManifestUrl in config/blobcraft.json"
+}

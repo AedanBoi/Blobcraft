@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Messaging &amp; UI · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Messaging &amp; UI</h1>
+    <p class="lead">Direct messages, popups, chat hub, pop-out panels, and reply flows — all inside Minecraft screens.</p>
+  </header>
+<section>
+  <h2>Incoming messages</h2>
+  <p><code>DiscordSession</code> registers <code>SetMessageCreatedCallback</code>. New DMs (and lobby messages) feed <code>MessagePopupOverlay</code>: non-blocking toasts with configurable position, scale, color, animation, and dismissal. Popups must not steal movement until the player opens a reply screen.</p>
+</section>
+<section>
+  <h2>Chat surfaces</h2>
+  <table>
+    <tr><th>UI</th><th>Purpose</th></tr>
+    <tr><td><code>ChatHubScreen</code></td><td>Friends / conversations hub (keybind or pause menu)</td></tr>
+    <tr><td><code>MessageReplyScreen</code></td><td>Quick reply to the focused popup conversation</td></tr>
+    <tr><td><code>PopOutChatManager</code> / overlays</td><td>Persistent floating chat panels (drag/resize)</td></tr>
+    <tr><td><code>LobbyChatOverlay</code> + input screen</td><td>Ephemeral nearby-lobby text chat</td></tr>
+    <tr><td><code>ConversationColors</code></td><td>Per-conversation tint preferences</td></tr>
+  </table>
+</section>
+<section>
+  <h2>History</h2>
+  <p>DM scrollback uses <code>GetUserMessagesWithLimit</code>; lobby scrollback uses <code>GetLobbyMessagesWithLimit</code>.</p>
+</section>
+<section>
+  <h2>Design rules</h2>
+  <ul>
+    <li>Everything toggleable / positionable via config screens</li>
+    <li>Keybinds default unbound under the BlobCraft controls category</li>
+    <li>Screen-opening keybinds defer one tick so the key character does not leak into text fields</li>
+  </ul>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

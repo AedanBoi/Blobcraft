@@ -1,0 +1,154 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+version = project.mod_version
+group = project.maven_group
+
+subprojects {
+	apply plugin: 'net.fabricmc.fabric-loom'
+	apply plugin: 'maven-publish'
+
+	version = rootProject.version
+	group = rootProject.group
+
+	def variant = project.name == 'blobcraft-dev' ? 'dev' : 'public'
+	def variantTitle = variant.capitalize()
+
+	loom {
+		splitEnvironmentSourceSets()
+	}
+
+	sourceSets {
+		main {
+			java.setSrcDirs([rootProject.file('src/main/java')])
+			resources.setSrcDirs([rootProject.file('src/main/resources')])
+		}
+		client {
+			java.setSrcDirs([
+					rootProject.file('src/client/java'),
+					rootProject.file("src/client${variantTitle}/java")
+			])
+			resources.setSrcDirs([
+					rootProject.file('src/client/resources'),
+					rootProject.file("src/client${variantTitle}/resources")
+			])
+		}
+	}
+
+	if (variant == 'public') {
+		sourceSets.client.java.exclude 'com/blob/blobcraft/client/discord/bot/**'
+		sourceSets.client.java.exclude 'com/blob/blobcraft/client/discord/ui/UnlockChannelsScreen.java'
+	}
+
+	loom {
+		mods {
+			"blobcraft" {
+				sourceSet sourceSets.main
+				sourceSet sourceSets.client
+			}
+		}
+
+		runs {
+			client {
+				client()
+				name = "Minecraft Client (${variantTitle})"
+				ideConfigGenerated = true
+				runDir = 'run'
+				// DevAuth: log the dev client into a real Microsoft account so
+				// online servers can be joined straight from the IDE run button.
+				vmArg '-Ddevauth.enabled=true'
+			}
+		}
+	}
+
+	repositories {
+		maven {
+			name = 'DevAuth'
+			url = 'https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1'
+			content {
+				includeGroup 'me.djtheredstoner'
+			}
+		}
+	}
+
+	dependencies {
+		minecraft "com.mojang:minecraft:${minecraft_version}"
+		implementation "net.fabricmc:fabric-loader:${loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+		include(implementation("net.java.dev.jna:jna:5.17.0"))
+		// Dev-runtime only: never shipped in the built jar.
+		localRuntime "me.djtheredstoner:DevAuth-fabric:1.2.2"
+	}
+
+	tasks.named('processResources', ProcessResources).configure {
+		inputs.property 'version', project.version
+		filesMatching('fabric.mod.json') {
+			expand 'version': project.version
+		}
+	}
+
+	// Ship desktop release natives, not the full Discord SDK source tree.
+	tasks.named('processClientResources', ProcessResources).configure {
+		exclude 'discordSDK/discord_social_sdk/bin/debug/**'
+		exclude 'discordSDK/discord_social_sdk/lib/debug/**'
+		exclude 'discordSDK/discord_social_sdk/bin/release/arm64/**'
+		exclude 'discordSDK/discord_social_sdk/lib/release/arm64/**'
+		exclude 'discordSDK/discord_social_sdk/**/*.aar'
+		exclude 'discordSDK/discord_social_sdk/**/*.lib'
+		exclude 'discordSDK/discord_social_sdk/**/*.xcframework/**'
+		exclude 'discordSDK/discord_social_sdk/**/*.dbg'
+		exclude 'discordSDK/discord_social_sdk/include/**'
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.release = 25
+	}
+
+	java {
+		withSourcesJar()
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(25)
+		}
+		sourceCompatibility = JavaVersion.VERSION_25
+		targetCompatibility = JavaVersion.VERSION_25
+	}
+
+	tasks.named('jar', Jar).configure {
+		archiveBaseName = 'blobcraft'
+		archiveClassifier = variant
+		destinationDirectory.set(rootProject.layout.buildDirectory.dir('libs'))
+		from(rootProject.file('LICENSE')) {
+			rename { 'LICENSE_blobcraft' }
+		}
+		doLast {
+			logger.lifecycle("${variantTitle} JAR: ${archiveFile.get().asFile}")
+		}
+	}
+
+	publishing {
+		publications {
+			create("mavenJava${variantTitle}", MavenPublication) {
+				from components.java
+			}
+		}
+	}
+}
+
+tasks.register('buildPublic') {
+	group = 'build'
+	description = 'Builds the public BlobCraft JAR.'
+	dependsOn ':blobcraft-public:jar'
+}
+
+tasks.register('buildDev') {
+	group = 'build'
+	description = 'Builds the developer-tools BlobCraft JAR.'
+	dependsOn ':blobcraft-dev:jar'
+}
+
+tasks.register('buildBoth') {
+	group = 'build'
+	description = 'Builds both public and developer BlobCraft JARs.'
+	dependsOn 'buildPublic', 'buildDev'
+}

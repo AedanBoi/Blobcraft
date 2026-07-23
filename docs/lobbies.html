@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lobbies &amp; channels · Blobcraft Docs</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="layout">
+<button class="menu-btn" type="button" aria-label="Open menu">Menu</button>
+<nav class="side" aria-label="Documentation">
+  <a class="brand" href="index.html">Blobcraft</a>
+  <div class="tag">Minecraft 26.2 · Fabric</div>
+  <div class="group">Start</div>
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">Architecture</a>
+  <a class="nav-link" href="security.html">Security &amp; secrets</a>
+  <div class="group">Features</div>
+  <a class="nav-link" href="discord-sdk.html">Discord Social SDK</a>
+  <a class="nav-link" href="auth.html">Authentication</a>
+  <a class="nav-link" href="messaging.html">Messaging &amp; UI</a>
+  <a class="nav-link" href="voice.html">Voice</a>
+  <a class="nav-link" href="rich-presence.html">Rich presence</a>
+  <a class="nav-link" href="lobbies.html">Lobbies &amp; channels</a>
+  <a class="nav-link" href="presence.html">Presence Worker</a>
+  <a class="nav-link" href="config.html">Config &amp; keybinds</a>
+  <div class="group">Build</div>
+  <a class="nav-link" href="builds.html">Public vs Dev builds</a>
+  <a class="nav-link" href="developing.html">Developing</a>
+</nav>
+<main>
+  <header class="page">
+    <h1>Lobbies &amp; channels</h1>
+    <p class="lead">Persistent linked guild channels (developer-provisioned) and ephemeral nearby-player lobbies.</p>
+  </header>
+<section>
+  <h2>Linked guild channels</h2>
+  <p>A Discord text channel can be linked to a Social SDK lobby so in-game chat participates in that channel. Linking requires a server-created lobby and a member with <code>CAN_LINK_LOBBY</code> — performed by the <strong>mod developer</strong> with the shared bot, not by shipping a bot token to players.</p>
+  <h3>Access models</h3>
+  <ul>
+    <li><strong>Named members (private):</strong> bot adds specific Discord user IDs. Secrets never published.</li>
+    <li><strong>Shared secret (open):</strong> suitable for deliberately public channels; secrets may be published via a remote manifest later — never for private channels.</li>
+  </ul>
+  <p>Live detection: channels with a populated <code>LinkedLobby</code> from <code>GetGuildChannels</code> are treated as available. The public build does not include Unlock UI.</p>
+</section>
+<section>
+  <h2>Ephemeral nearby lobbies</h2>
+  <p><code>ProvisionalLobbySession</code> creates short-lived lobbies for players already on the same Minecraft server room (via presence). The lobby join secret is relayed over the presence WebSocket to one target user — not broadcast. Voice can start on the same lobby.</p>
+  <p>Friend activity invites (Discord relationship path) are a separate entry into the same provisional lobby machinery.</p>
+</section>
+<section>
+  <h2>Dev tooling</h2>
+  <p>Dev JAR may include unlock/channel provisioning helpers under <code>discord/bot/**</code> and <code>UnlockChannelsScreen</code>. These are compile-excluded from the public artifact. See <a href="builds.html">Public vs Dev builds</a>.</p>
+</section>
+  <footer class="page">Blobcraft docs · <a href="https://github.com/AedanBoi/Blobcraft">GitHub</a></footer>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
